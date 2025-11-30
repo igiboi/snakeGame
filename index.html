@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!--
+  DOCTYPE tells the browser this is HTML5.
+  HTML5 is the modern standard and gives us access to canvas and modern JavaScript features.
+-->
+
+<html lang="en">
+<!--
+  The root element. lang="en" tells browsers and screen readers the content is in English.
+-->
+
+<head>
+    <meta charset="UTF-8">
+    <!--
+      UTF-8 encoding supports all characters. This is the standard for modern web pages.
+    -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+      Makes the page responsive on mobile devices.
+      width=device-width means the page width will match the screen width.
+      initial-scale=1.0 means no zoom by default.
+    -->
+
+    <title>Nokia Snake Game</title>
+    <!--
+      This appears in the browser tab.
+    -->
+
+    <link rel="stylesheet" href="style.css">
+    <!--
+      Links our CSS file for styling.
+      The browser will load and apply these styles to our HTML elements.
+    -->
+</head>
+
+<body>
+    <!--
+      The body contains all visible content on the page.
+    -->
+
+    <div class="game-container">
+        <!--
+          A wrapper div to center and organize our game elements.
+          We'll style this in CSS to center everything on the page.
+        -->
+
+        <h1>Nokia Snake</h1>
+        <!--
+          Game title - we'll style this to look retro in the CSS.
+        -->
+
+        <div class="score-container">
+            <p>Score: <span id="score">0</span></p>
+            <!--
+              Displays the score.
+              The <span> with id="score" will be updated by JavaScript.
+              Why a span? Because we only want to update the number, not the whole "Score:" text.
+            -->
+        </div>
+
+        <canvas id="gameCanvas" width="400" height="400"></canvas>
+        <!--
+          THE CANVAS - This is where we draw the game!
+
+          Why canvas?
+          - It's like a blank pixel grid we can draw on
+          - JavaScript can draw shapes, lines, and fill rectangles on it
+          - Perfect for grid-based games like Snake
+
+          id="gameCanvas" - JavaScript will find this element by this ID
+          width="400" height="400" - Creates a 400x400 pixel drawing area
+
+          We'll divide this into a grid (like 20x20 cells, so each cell is 20x20 pixels)
+        -->
+
+        <div id="gameOver" class="game-over hidden">
+            <!--
+              Game over message that appears when the player loses.
+              class="hidden" - We'll use CSS to hide this initially.
+              JavaScript will remove the "hidden" class when the game ends.
+            -->
+            <h2>Game Over!</h2>
+            <p>Press SPACE to restart</p>
+        </div>
+
+        <div class="instructions">
+            <p>Use Arrow Keys to move</p>
+            <p>Press SPACE to start/restart</p>
+        </div>
+        <!--
+          Simple instructions for the player.
+        -->
+    </div>
+
+    <script src="game.js"></script>
+    <!--
+      Links our JavaScript file.
+
+      Why at the bottom of body?
+      - The browser reads HTML from top to bottom
+      - By placing this at the end, all HTML elements are loaded first
+      - Our JavaScript can then safely access elements like canvas and score
+      - This prevents errors where JavaScript tries to access elements that don't exist yet
+    -->
+</body>
+</html>
